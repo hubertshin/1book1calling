@@ -35,6 +35,18 @@ export default function CtaSection() {
 
   const selectedRelationship = watch("relationship");
 
+  const formatPhoneNumber = (value: string) => {
+    const numbers = value.replace(/[^\d]/g, "");
+    if (numbers.length <= 3) return numbers;
+    if (numbers.length <= 7) return `${numbers.slice(0, 3)}-${numbers.slice(3)}`;
+    return `${numbers.slice(0, 3)}-${numbers.slice(3, 7)}-${numbers.slice(7, 11)}`;
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatPhoneNumber(e.target.value);
+    e.target.value = formatted;
+  };
+
   const onSubmit = async (data: FormData) => {
     const submissionData = {
       ...data,
@@ -160,12 +172,14 @@ export default function CtaSection() {
                     {...register("phone", {
                       required: "전화번호를 입력해주세요",
                       pattern: {
-                        value: /^[0-9-]+$/,
-                        message: "올바른 전화번호를 입력해주세요",
+                        value: /^\d{3}-\d{4}-\d{4}$/,
+                        message: "올바른 전화번호를 입력해주세요 (010-0000-0000)",
                       },
                     })}
                     type="tel"
                     id="phone"
+                    onChange={handlePhoneChange}
+                    maxLength={13}
                     placeholder="010-1234-5678"
                     className={`w-full px-4 py-3 rounded-lg border ${
                       errors.phone
@@ -187,7 +201,10 @@ export default function CtaSection() {
                   htmlFor="purpose"
                   className="block text-sm font-medium text-charcoal mb-2 text-left"
                 >
-                  자서전 제작 목적
+                  자서전 제작 목적{" "}
+                  <span className="font-normal text-text-muted">
+                    (목표하시는 선거가 있다면 구체적으로 언급해주세요.)
+                  </span>
                 </label>
                 <input
                   {...register("purpose", {
@@ -202,9 +219,6 @@ export default function CtaSection() {
                       : "border-gray-200 focus:ring-gold"
                   } focus:outline-none focus:ring-2 transition-colors`}
                 />
-                <p className="mt-1 text-xs text-text-muted text-left">
-                  목표하시는 선거가 있다면 구체적으로 언급해주세요.
-                </p>
                 {errors.purpose && (
                   <p className="mt-1 text-sm text-red-500 text-left">
                     {errors.purpose.message}

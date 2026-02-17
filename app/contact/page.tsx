@@ -91,7 +91,7 @@ export default function ContactPage() {
                 href="mailto:contact@somyeong.kr"
                 className="inline-flex items-center text-gold hover:text-gold-light font-medium text-sm"
               >
-                contact@somyeong.kr
+                onebookoneme@gmail.com
                 <svg
                   className="ml-1 w-4 h-4"
                   fill="none"

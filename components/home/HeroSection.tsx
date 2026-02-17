@@ -67,7 +67,7 @@ export default function HeroSection() {
           >
             자서전으로 당신의 서사를 완성하고,
             <br className="hidden sm:block" />
-            콘텐츠로 매일 유권자와 대화하세요.
+            진정성 있는 콘텐츠로 유권자와 소통하세요.
           </motion.p>
 
           {/* CTA Buttons */}

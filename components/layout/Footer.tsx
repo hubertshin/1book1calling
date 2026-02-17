@@ -115,7 +115,7 @@ export default function Footer() {
               &copy; 2026 한권의 소명. All rights reserved.
             </p>
             <p className="text-cream/50 text-xs text-center md:text-right max-w-md">
-              본 서비스는 순수 출판·콘텐츠 서비스이며 정치자금 조달과 무관합니다.
+              본 서비스는 순수 출판·콘텐츠 제작 서비스입니다.
             </p>
           </div>
         </div>

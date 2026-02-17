@@ -44,18 +44,19 @@ export default function AboutPage() {
 
           <div className="space-y-8 text-text-dark leading-relaxed">
             <p>
-              <strong className="text-charcoal">한권의 소명</strong>은 정치인 전용
-              자서전 제작 및 콘텐츠 구독 서비스입니다.
+              <strong className="text-charcoal">한권의 소명</strong>은 정치 출마자 전문
+              자서전 및 콘텐츠 제작 서비스입니다.
             </p>
             <p>
-              우리는 정치인에게 자서전이 단발성 결과물이 아니라, 평생 써먹는
+              우리는 정치인에게 자서전이 단발성 결과물이 아니라, 나라는 사람이 담긴
               서사의 원천이라고 믿습니다. 자서전 제작 과정에서 축적된 한 사람의
               인생 서사를 기반으로, 유권자와의 지속적 소통을 위한 콘텐츠를
               만들어드립니다.
             </p>
             <p>
-              일반 SNS 대행사는 트렌드로 콘텐츠를 만듭니다. 저희는 당신의 인생
-              서사로 만듭니다. 인생을 깊이 이해한 뒤 만드는 콘텐츠는 어떤
+              일반 SNS 대행사는 트렌드로 콘텐츠를 만듭니다.
+              <strong className="text-charcoal">한권의 소명</strong>은 당신의 인생
+              서사로 만듭니다. 한 사람의 인생을 깊이 이해한 뒤 만드는 콘텐츠는 어떤
               대행사도 흉내낼 수 없습니다.
             </p>
           </div>
@@ -67,7 +68,7 @@ export default function AboutPage() {
                 <span className="text-2xl">📖</span>
               </div>
               <h3 className="font-serif font-bold text-lg text-charcoal mb-2">
-                Depth
+                진정성
               </h3>
               <p className="text-sm text-text-muted">
                 한 사람의 인생을 총체적으로 이해하는 자서전 제작 역량
@@ -78,10 +79,10 @@ export default function AboutPage() {
                 <span className="text-2xl">🔄</span>
               </div>
               <h3 className="font-serif font-bold text-lg text-charcoal mb-2">
-                Continuity
+                일관성
               </h3>
               <p className="text-sm text-text-muted">
-                자서전에서 출발한 서사를 SNS·카카오 콘텐츠로 지속 제공
+                자서전을 기반으로 SNS·카카오톡 콘텐츠로 지속적으로 제작
               </p>
             </div>
             <div className="text-center">
@@ -89,10 +90,10 @@ export default function AboutPage() {
                 <span className="text-2xl">🤝</span>
               </div>
               <h3 className="font-serif font-bold text-lg text-charcoal mb-2">
-                Accessibility
+                접근성
               </h3>
               <p className="text-sm text-text-muted">
-                대형 정치인이 아닌 초보 정치인·소규모 정당 후보부터
+                대형 정치인이 아닌 입문 정치인·소규모 정당 후보부터
               </p>
             </div>
           </div>
@@ -109,8 +110,11 @@ export default function AboutPage() {
             한권의나
           </h2>
           <p className="text-text-muted mb-8 max-w-2xl mx-auto">
-            한권의 소명은 일반인 대상 자서전 제작 서비스 &apos;한권의나&apos;의
-            서브브랜드입니다. 삶을 기록하고 품격을 남기는 일, 당신의 이야기는
+            <strong className="text-charcoal">한권의 소명</strong>은 일반인 대상 자서전 제작 전문 서비스 <strong className="text-charcoal">한권의 나</strong>의
+            정치 전문 하위브랜드입니다.
+          </p>
+          <p className="text-text-muted mb-8 max-w-2xl mx-auto">
+            삶을 기록하고 품격을 남기는 일, 당신의 이야기는
             세대를 잇는 유산이 됩니다.
           </p>
           <Link

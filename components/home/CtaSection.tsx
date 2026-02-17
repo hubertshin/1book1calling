@@ -148,11 +148,10 @@ export default function CtaSection() {
                     type="text"
                     id="name"
                     placeholder="홍길동"
-                    className={`w-full px-4 py-3 rounded-lg border ${
-                      errors.name
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.name
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-200 focus:ring-gold"
-                    } focus:outline-none focus:ring-2 transition-colors`}
+                      } focus:outline-none focus:ring-2 transition-colors`}
                   />
                   {errors.name && (
                     <p className="mt-1 text-sm text-red-500 text-left">
@@ -181,11 +180,10 @@ export default function CtaSection() {
                     onChange={handlePhoneChange}
                     maxLength={13}
                     placeholder="010-1234-5678"
-                    className={`w-full px-4 py-3 rounded-lg border ${
-                      errors.phone
+                    className={`w-full px-4 py-3 rounded-lg border ${errors.phone
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-200 focus:ring-gold"
-                    } focus:outline-none focus:ring-2 transition-colors`}
+                      } focus:outline-none focus:ring-2 transition-colors`}
                   />
                   {errors.phone && (
                     <p className="mt-1 text-sm text-red-500 text-left">
@@ -212,12 +210,11 @@ export default function CtaSection() {
                   })}
                   type="text"
                   id="purpose"
-                  placeholder="예: 2026년 지방선거 출마 준비"
-                  className={`w-full px-4 py-3 rounded-lg border ${
-                    errors.purpose
+                  placeholder="예: 2028년 국회의원 선거 출마 준비"
+                  className={`w-full px-4 py-3 rounded-lg border ${errors.purpose
                       ? "border-red-500 focus:ring-red-500"
                       : "border-gray-200 focus:ring-gold"
-                  } focus:outline-none focus:ring-2 transition-colors`}
+                    } focus:outline-none focus:ring-2 transition-colors`}
                 />
                 {errors.purpose && (
                   <p className="mt-1 text-sm text-red-500 text-left">

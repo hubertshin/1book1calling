@@ -54,8 +54,7 @@ export default function AboutPage() {
               만들어드립니다.
             </p>
             <p>
-              일반 SNS 대행사는 트렌드로 콘텐츠를 만듭니다.
-              <strong className="text-charcoal">한권의 소명</strong>은 당신의 인생
+              일반 SNS 대행사는 트렌드로 콘텐츠를 만듭니다. <strong className="text-charcoal">한권의 소명</strong>은 당신의 인생
               서사로 만듭니다. 한 사람의 인생을 깊이 이해한 뒤 만드는 콘텐츠는 어떤
               대행사도 흉내낼 수 없습니다.
             </p>

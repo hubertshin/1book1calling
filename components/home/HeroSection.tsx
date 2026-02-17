@@ -76,7 +76,7 @@ export default function HeroSection() {
             className="mt-10 flex flex-col sm:flex-row gap-4"
           >
             <Link
-              href="#contact"
+              href="/#contact"
               className="inline-flex items-center justify-center px-8 py-3 bg-gold hover:bg-gold-light text-charcoal font-semibold rounded-full transition-colors"
             >
               무료 상담 신청
@@ -95,7 +95,7 @@ export default function HeroSection() {
               </svg>
             </Link>
             <Link
-              href="#packages"
+              href="/#packages"
               className="inline-flex items-center justify-center px-8 py-3 border-2 border-cream text-cream hover:bg-cream/10 font-normal rounded-full transition-colors"
             >
               서비스 보기

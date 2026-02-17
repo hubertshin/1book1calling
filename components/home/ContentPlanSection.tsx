@@ -9,35 +9,34 @@ import SectionTitle from "@/components/ui/SectionTitle";
 const plans = [
   {
     name: "입문 플랜",
-    price: "월 20만원",
+    price: "월 11만원",
     features: [
-      "카카오톡 채널 메시지 4건/월",
+      "카카오톡 메시지 4건/월",
       "명절·계절 인사, 의정 소식 등",
-      "정치인 서사 기반 맞춤 작성",
+      "자서전 기반 이미지 콘텐츠 2건/월",
     ],
     recommended: false,
   },
   {
     name: "정기 플랜",
-    price: "월 50만원",
+    price: "월 22만원",
     features: [
-      "카카오 메시지 4건/월",
+      "카카오톡 메시지 4건/월",
       "SNS 콘텐츠 8건/월",
-      "(카드뉴스 · 글귀 · 이미지)",
+      "카드뉴스 · 글귀 · 이미지",
       "인스타그램, 페이스북, 블로그 최적화",
-      "정치인 말투·가치관 반영",
+      "자서전 기반 영상 콘텐츠 1건/월",
     ],
     recommended: true,
   },
   {
     name: "토털 플랜",
-    price: "월 100만원",
+    price: "월 55만원",
     features: [
-      "카카오 메시지 + SNS 전 채널",
-      "콘텐츠 20건/월",
+      "카카오톡 메시지 8건/월",
+      "SNS 콘텐츠 20건/월",
       "전담 매니저 배정",
-      "지역구 이슈 코멘트 포함",
-      "의정 소식지 분기별 제작",
+      "개인 웹사이트 제작 및 관리",
     ],
     recommended: false,
   },
@@ -47,7 +46,7 @@ const contentTypes = [
   "명절·절기 인사",
   "의정 활동 소식",
   "정치적 소명 글귀",
-  "지역구 이슈 코멘트",
+  "자서전 기반 영상",
   "SNS 카드뉴스",
 ];
 
@@ -92,11 +91,10 @@ export default function ContentPlanSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
-              className={`relative rounded-2xl p-8 ${
-                plan.recommended
-                  ? "bg-gold text-charcoal"
-                  : "bg-charcoal-deep border border-cream/10"
-              }`}
+              className={`relative rounded-2xl p-8 ${plan.recommended
+                ? "bg-gold text-charcoal"
+                : "bg-charcoal-deep border border-cream/10"
+                }`}
             >
               {/* Recommended Badge */}
               {plan.recommended && (
@@ -108,17 +106,15 @@ export default function ContentPlanSection() {
               )}
 
               <h3
-                className={`font-serif font-bold text-xl mb-4 ${
-                  plan.recommended ? "text-charcoal" : "text-cream"
-                }`}
+                className={`font-serif font-bold text-xl mb-4 ${plan.recommended ? "text-charcoal" : "text-cream"
+                  }`}
               >
                 {plan.name}
               </h3>
 
               <p
-                className={`text-2xl font-bold mb-6 ${
-                  plan.recommended ? "text-charcoal" : "text-gold"
-                }`}
+                className={`text-2xl font-bold mb-6 ${plan.recommended ? "text-charcoal" : "text-gold"
+                  }`}
               >
                 {plan.price}
               </p>
@@ -127,16 +123,14 @@ export default function ContentPlanSection() {
                 {plan.features.map((feature, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <span
-                      className={`text-lg ${
-                        plan.recommended ? "text-charcoal/70" : "text-gold"
-                      }`}
+                      className={`text-lg ${plan.recommended ? "text-charcoal/70" : "text-gold"
+                        }`}
                     >
                       ·
                     </span>
                     <span
-                      className={`text-sm ${
-                        plan.recommended ? "text-charcoal/80" : "text-cream/80"
-                      }`}
+                      className={`text-sm ${plan.recommended ? "text-charcoal/80" : "text-cream/80"
+                        }`}
                     >
                       {feature}
                     </span>
@@ -145,12 +139,11 @@ export default function ContentPlanSection() {
               </ul>
 
               <Link
-                href="#contact"
-                className={`block text-center py-3 rounded-full font-semibold transition-colors ${
-                  plan.recommended
-                    ? "bg-charcoal hover:bg-charcoal-deep text-cream"
-                    : "bg-gold hover:bg-gold-light text-charcoal"
-                }`}
+                href="/#contact"
+                className={`block text-center py-3 rounded-full font-semibold transition-colors ${plan.recommended
+                  ? "bg-charcoal hover:bg-charcoal-deep text-cream"
+                  : "bg-gold hover:bg-gold-light text-charcoal"
+                  }`}
               >
                 시작하기
               </Link>

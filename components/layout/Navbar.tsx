@@ -5,11 +5,11 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { href: "#why", label: "왜 필요한가" },
-  { href: "#packages", label: "자서전 패키지" },
-  { href: "#content-plan", label: "콘텐츠 플랜" },
-  { href: "#process", label: "제작 과정" },
-  { href: "#reviews", label: "후기" },
+  { href: "/#why", label: "왜 필요한가" },
+  { href: "/#packages", label: "자서전 패키지" },
+  { href: "/#content-plan", label: "콘텐츠 플랜" },
+  { href: "/#process", label: "제작 과정" },
+  { href: "/#reviews", label: "후기" },
 ];
 
 export default function Navbar() {
@@ -59,7 +59,7 @@ export default function Navbar() {
           {/* CTA Button */}
           <div className="hidden lg:block">
             <Link
-              href="#contact"
+              href="/#contact"
               className="inline-flex items-center px-6 py-2.5 bg-gold hover:bg-gold-light text-charcoal font-semibold text-sm rounded-full transition-colors"
             >
               무료 상담
@@ -119,7 +119,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="#contact"
+                href="/#contact"
                 className="block w-full text-center px-6 py-3 bg-gold hover:bg-gold-light text-charcoal font-semibold text-sm rounded-full transition-colors mt-4"
                 onClick={() => setIsMobileMenuOpen(false)}
               >

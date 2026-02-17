@@ -26,7 +26,7 @@ export default function Footer() {
               <span className="text-sm text-gold font-light">by 한권의나</span>
             </div>
             <p className="text-cream/70 text-sm leading-relaxed">
-              정치인 전용 자서전 + 콘텐츠 파트너
+              정치 출마자 전문 자서전 및 콘텐츠 제작 파트너
             </p>
           </div>
 
@@ -85,7 +85,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:contact@somyeong.kr"
+                  href="mailto:onebookoneme@gmail.com"
                   className="text-cream/70 hover:text-cream text-sm transition-colors flex items-center gap-2"
                 >
                   <svg
@@ -101,7 +101,7 @@ export default function Footer() {
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
-                  contact@somyeong.kr
+                  onebookoneme@gmail.com
                 </a>
               </li>
             </ul>

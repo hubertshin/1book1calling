@@ -230,7 +230,7 @@ export default function PackagesSection() {
 
                 {/* CTA */}
                 <Link
-                  href="#contact"
+                  href="/#contact"
                   className={`block text-center py-3 rounded-full font-semibold transition-colors ${pkg.popular
                     ? "bg-gold hover:bg-gold-light text-charcoal"
                     : "bg-charcoal hover:bg-charcoal-deep text-cream"

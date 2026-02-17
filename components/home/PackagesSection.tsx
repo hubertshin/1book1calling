@@ -9,18 +9,18 @@ import SectionTitle from "@/components/ui/SectionTitle";
 const packages = [
   {
     name: "스타터 패키지",
-    target: "초보 정치인 · 시구의원 희망자",
+    target: "입문 정치인 · 시구의원 희망자",
     price: "500만원~",
     duration: "3주",
-    pages: "120p",
+    pages: "120페이지",
     prints: "100부",
     features: [
       "1:1 맞춤 집필",
-      "인터뷰 3시간 x 2회",
-      "무선 제본",
-      "교정 1회",
+      "인터뷰 2시간 x 2회",
+      "교정 2회",
+      "양장 제본",
       "PDF 파일",
-      "콘텐츠 구독 입문 플랜 할인",
+      "콘텐츠 구독 입문 플랜 50% 할인",
     ],
     popular: false,
   },
@@ -29,17 +29,13 @@ const packages = [
     target: "기초단체장 · 재선 준비 의원",
     price: "800만원~",
     duration: "4주",
-    pages: "200p",
+    pages: "200페이지",
     prints: "500부",
     features: [
-      "작가 + 시니어 편집",
-      "인터뷰 3시간 x 3회",
-      "프리미엄 양장 제본",
-      "교정 2회",
-      "PDF + ePub",
-      "출판기념회 자문 포함",
-      "콘텐츠 구독 정기 플랜 1개월 무료",
-      "납기 지연 시 30% 환급 보장",
+      "스타터 패키지 혜택 전체",
+      "인터뷰 2시간 x 4회",
+      "개인 자서전 웹사이트 오픈",
+      "콘텐츠 구독 입문 플랜 1개월 무료",
     ],
     popular: true,
   },
@@ -48,17 +44,13 @@ const packages = [
     target: "광역단체장 · 광역의원",
     price: "1,500만원~",
     duration: "6주",
-    pages: "300p",
+    pages: "300페이지",
     prints: "1000부",
     features: [
-      "전담 제작팀",
-      "인터뷰 무제한",
-      "하드커버 고급 양장",
-      "교정 무제한",
-      "전 포맷 파일",
-      "출판기념회 토털 기획",
-      "콘텐츠 구독 토털 플랜 3개월 포함",
-      "현장 납품 포함",
+      "프로 패키지 혜택 전체",
+      "인터뷰 2시간 x 5회",
+      "자서전 홍보 영상 제작",
+      "콘텐츠 구독 입문 플랜 3개월 무료",
     ],
     popular: false,
   },
@@ -89,17 +81,16 @@ export default function PackagesSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className={`relative rounded-2xl overflow-hidden ${
-                pkg.popular
-                  ? "bg-charcoal text-cream"
-                  : "bg-white border border-charcoal/10"
-              }`}
+              className={`relative rounded-2xl overflow-hidden ${pkg.popular
+                ? "bg-charcoal text-cream"
+                : "bg-white border border-charcoal/10"
+                }`}
             >
               {/* Popular Badge */}
               {pkg.popular && (
                 <div className="absolute top-4 right-4">
                   <span className="bg-gold text-charcoal text-xs font-semibold px-3 py-1 rounded-full">
-                    Most Popular
+                    인기 추천
                   </span>
                 </div>
               )}
@@ -108,16 +99,14 @@ export default function PackagesSection() {
                 {/* Header */}
                 <div className="mb-6">
                   <h3
-                    className={`font-serif font-bold text-2xl mb-2 ${
-                      pkg.popular ? "text-cream" : "text-charcoal"
-                    }`}
+                    className={`font-serif font-bold text-2xl mb-2 ${pkg.popular ? "text-cream" : "text-charcoal"
+                      }`}
                   >
                     {pkg.name}
                   </h3>
                   <p
-                    className={`text-sm ${
-                      pkg.popular ? "text-cream/70" : "text-text-muted"
-                    }`}
+                    className={`text-sm ${pkg.popular ? "text-cream/70" : "text-text-muted"
+                      }`}
                   >
                     {pkg.target}
                   </p>
@@ -132,20 +121,18 @@ export default function PackagesSection() {
 
                 {/* Specs */}
                 <div
-                  className={`flex gap-4 text-sm mb-6 pb-6 border-b ${
-                    pkg.popular ? "border-cream/20" : "border-charcoal/10"
-                  }`}
+                  className={`flex gap-4 text-sm mb-6 pb-6 border-b ${pkg.popular ? "border-cream/20" : "border-charcoal/10"
+                    }`}
                 >
                   <div>
                     <span
                       className={pkg.popular ? "text-cream/50" : "text-text-muted"}
                     >
-                      완성
+                      집필기간
                     </span>
                     <p
-                      className={`font-semibold ${
-                        pkg.popular ? "text-cream" : "text-charcoal"
-                      }`}
+                      className={`font-semibold ${pkg.popular ? "text-cream" : "text-charcoal"
+                        }`}
                     >
                       {pkg.duration}
                     </p>
@@ -154,12 +141,11 @@ export default function PackagesSection() {
                     <span
                       className={pkg.popular ? "text-cream/50" : "text-text-muted"}
                     >
-                      페이지
+                      페이지 수
                     </span>
                     <p
-                      className={`font-semibold ${
-                        pkg.popular ? "text-cream" : "text-charcoal"
-                      }`}
+                      className={`font-semibold ${pkg.popular ? "text-cream" : "text-charcoal"
+                        }`}
                     >
                       {pkg.pages}
                     </p>
@@ -168,12 +154,11 @@ export default function PackagesSection() {
                     <span
                       className={pkg.popular ? "text-cream/50" : "text-text-muted"}
                     >
-                      인쇄
+                      인쇄 부수
                     </span>
                     <p
-                      className={`font-semibold ${
-                        pkg.popular ? "text-cream" : "text-charcoal"
-                      }`}
+                      className={`font-semibold ${pkg.popular ? "text-cream" : "text-charcoal"
+                        }`}
                     >
                       {pkg.prints}
                     </p>
@@ -183,11 +168,10 @@ export default function PackagesSection() {
                 {/* Collapsible Details Toggle */}
                 <button
                   onClick={() => toggleExpand(index)}
-                  className={`w-full flex items-center justify-between py-3 mb-4 transition-colors ${
-                    pkg.popular
-                      ? "text-cream/80 hover:text-cream"
-                      : "text-text-muted hover:text-charcoal"
-                  }`}
+                  className={`w-full flex items-center justify-between py-3 mb-4 transition-colors ${pkg.popular
+                    ? "text-cream/80 hover:text-cream"
+                    : "text-text-muted hover:text-charcoal"
+                    }`}
                 >
                   <span className="text-sm font-medium">상세 포함 내역</span>
                   <motion.svg
@@ -233,9 +217,8 @@ export default function PackagesSection() {
                             />
                           </svg>
                           <span
-                            className={`text-sm ${
-                              pkg.popular ? "text-cream/80" : "text-text-dark"
-                            }`}
+                            className={`text-sm ${pkg.popular ? "text-cream/80" : "text-text-dark"
+                              }`}
                           >
                             {feature}
                           </span>
@@ -248,11 +231,10 @@ export default function PackagesSection() {
                 {/* CTA */}
                 <Link
                   href="#contact"
-                  className={`block text-center py-3 rounded-full font-semibold transition-colors ${
-                    pkg.popular
-                      ? "bg-gold hover:bg-gold-light text-charcoal"
-                      : "bg-charcoal hover:bg-charcoal-deep text-cream"
-                  }`}
+                  className={`block text-center py-3 rounded-full font-semibold transition-colors ${pkg.popular
+                    ? "bg-gold hover:bg-gold-light text-charcoal"
+                    : "bg-charcoal hover:bg-charcoal-deep text-cream"
+                    }`}
                 >
                   상담 신청
                 </Link>

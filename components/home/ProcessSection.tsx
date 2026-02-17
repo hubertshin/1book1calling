@@ -22,7 +22,7 @@ const steps = [
     number: 3,
     title: "자서전 집필·완성",
     description: "인터뷰를 토대로 집필",
-    time: "2~4주",
+    time: "3~6주",
   },
   {
     number: 4,

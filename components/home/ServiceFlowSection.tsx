@@ -76,7 +76,7 @@ export default function ServiceFlowSection() {
     <section className="bg-cream py-24" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="한번 깊이 기록하면 매일 콘텐츠가 됩니다"
+          title="한번 기록하면 매일 콘텐츠가 됩니다"
           englishText="From One Book to Every Story"
         />
 
@@ -134,9 +134,9 @@ export default function ServiceFlowSection() {
           <div className="inline-flex items-center gap-4">
             <div className="w-12 h-px bg-gold" />
             <p className="font-serif text-charcoal italic text-lg">
-              &ldquo;대행사에 브리핑하느라 당신의 시간을 낭비하지 않아도 됩니다.
+              &ldquo;내 색깔이 없는 메세지로 유권자들에게 당신의 진심을 전달할 수 있습니까?
               <br className="hidden sm:block" />
-              당신의 인생이 곧 아카이브입니다.&rdquo;
+              당신의 인생이 담긴 메세지로 소통하세요.&rdquo;
             </p>
             <div className="w-12 h-px bg-gold" />
           </div>

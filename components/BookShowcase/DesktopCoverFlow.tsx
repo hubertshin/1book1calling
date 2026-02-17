@@ -180,10 +180,15 @@ export default function DesktopCoverFlow() {
       ref={containerRef}
       className="relative h-[600px] flex flex-col items-center justify-center overflow-hidden"
     >
-      {/* Section label */}
-      <p className="font-display italic text-lg text-gold/70 mb-8">
-        Our Works
-      </p>
+      {/* Section title */}
+      <div className="text-center mb-8">
+        <p className="font-display italic text-lg text-gold/70 mb-2">
+          Our Works
+        </p>
+        <h2 className="font-serif font-bold text-2xl md:text-3xl text-cream">
+          한권의 소명 자서전 예시
+        </h2>
+      </div>
 
       {/* Books container */}
       <div
@@ -230,9 +235,17 @@ export default function DesktopCoverFlow() {
                   src={book.image}
                   alt={book.title}
                   fill
-                  className="object-cover"
+                  className="object-cover pointer-events-none select-none"
                   sizes="240px"
                   priority={Math.abs(index - activeIndex) <= 2}
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                />
+                {/* Overlay to prevent interaction */}
+                <div
+                  className="absolute inset-0 z-10"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
                 />
               </div>
               {/* Reflection effect */}

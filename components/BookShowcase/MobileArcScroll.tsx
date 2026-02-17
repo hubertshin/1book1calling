@@ -9,8 +9,9 @@ export default function MobileArcScroll() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(activeIndex);
-  const [touchStart, setTouchStart] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const touchStartY = useRef(0);
+  const touchStartX = useRef(0);
+  const isSwiping = useRef(false);
   const boundarySwipeCount = useRef(0);
   const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
 
@@ -27,44 +28,84 @@ export default function MobileArcScroll() {
     setActiveIndex((prev) => Math.max(0, prev - 1));
   }, []);
 
-  // Touch handlers for swipe
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.touches[0].clientY);
-    setIsDragging(true);
-  };
+  // Touch handlers with proper scroll prevention
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!isDragging) return;
-    const touchEnd = e.changedTouches[0].clientY;
-    const diff = touchStart - touchEnd;
-    const direction = diff > 0 ? "down" : "up";
-    const isAtStart = activeIndex === 0;
-    const isAtEnd = activeIndex === books.length - 1;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY.current = e.touches[0].clientY;
+      touchStartX.current = e.touches[0].clientX;
+      isSwiping.current = true;
+    };
 
-    if (Math.abs(diff) > 50) {
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isSwiping.current) return;
+
+      const currentIndex = activeIndexRef.current;
+      const touchCurrentY = e.touches[0].clientY;
+      const diffY = touchStartY.current - touchCurrentY;
+      const direction = diffY > 0 ? "down" : "up";
+      const isAtStart = currentIndex === 0;
+      const isAtEnd = currentIndex === books.length - 1;
+
       const tryingToSwipeBeyond =
         (isAtStart && direction === "up") || (isAtEnd && direction === "down");
 
-      if (tryingToSwipeBeyond) {
-        if (lastBoundaryDirection.current === direction) {
-          boundarySwipeCount.current += 1;
+      // Only allow page scroll if at boundary and swiped multiple times
+      if (tryingToSwipeBeyond && boundarySwipeCount.current >= 2) {
+        return; // Allow default scroll
+      }
+
+      // Prevent page scroll while navigating books
+      e.preventDefault();
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!isSwiping.current) return;
+
+      const currentIndex = activeIndexRef.current;
+      const touchEndY = e.changedTouches[0].clientY;
+      const diffY = touchStartY.current - touchEndY;
+      const direction = diffY > 0 ? "down" : "up";
+      const isAtStart = currentIndex === 0;
+      const isAtEnd = currentIndex === books.length - 1;
+
+      if (Math.abs(diffY) > 40) {
+        const tryingToSwipeBeyond =
+          (isAtStart && direction === "up") || (isAtEnd && direction === "down");
+
+        if (tryingToSwipeBeyond) {
+          if (lastBoundaryDirection.current === direction) {
+            boundarySwipeCount.current += 1;
+          } else {
+            boundarySwipeCount.current = 1;
+            lastBoundaryDirection.current = direction;
+          }
         } else {
-          boundarySwipeCount.current = 1;
-          lastBoundaryDirection.current = direction;
-        }
-        // Don't navigate, let natural scroll happen after threshold
-      } else {
-        boundarySwipeCount.current = 0;
-        lastBoundaryDirection.current = null;
-        if (diff > 0) {
-          goToNext();
-        } else {
-          goToPrevious();
+          boundarySwipeCount.current = 0;
+          lastBoundaryDirection.current = null;
+          if (diffY > 0) {
+            goToNext();
+          } else {
+            goToPrevious();
+          }
         }
       }
-    }
-    setIsDragging(false);
-  };
+
+      isSwiping.current = false;
+    };
+
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchmove", handleTouchMove, { passive: false });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [goToNext, goToPrevious]);
 
   // Wheel handler for scroll
   useEffect(() => {
@@ -112,7 +153,6 @@ export default function MobileArcScroll() {
     const offset = index - activeIndex;
     const absOffset = Math.abs(offset);
 
-    // Position in arc
     let scale = 1;
     let translateY = 0;
     let translateX = 0;
@@ -120,7 +160,6 @@ export default function MobileArcScroll() {
     let zIndex = 10;
 
     if (absOffset === 0) {
-      // Center/active book
       scale = 1;
       translateY = 0;
       translateX = 0;
@@ -149,22 +188,24 @@ export default function MobileArcScroll() {
     return { scale, translateY, translateX, opacity, zIndex };
   };
 
-  const activeBook = books[activeIndex];
-
   return (
     <div
       ref={containerRef}
       className="relative h-[100svh] min-h-[500px] overflow-hidden flex flex-col items-center justify-center"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      style={{ touchAction: "none" }}
     >
-      {/* Section label */}
-      <p className="absolute top-8 left-0 right-0 font-display italic text-lg text-gold/70 text-center">
-        Our Works
-      </p>
+      {/* Section title */}
+      <div className="absolute top-8 left-0 right-0 text-center px-4">
+        <p className="font-display italic text-base text-gold/70 mb-1">
+          Our Works
+        </p>
+        <h2 className="font-serif font-bold text-xl text-cream">
+          한권의 소명 자서전 예시
+        </h2>
+      </div>
 
       {/* Books stack */}
-      <div className="relative w-full h-[350px] flex items-center justify-center">
+      <div className="relative w-full h-[400px] flex items-center justify-center">
         {books.map((book, index) => {
           const style = getBookStyle(index);
 
@@ -188,36 +229,30 @@ export default function MobileArcScroll() {
                 maxWidth: "220px",
               }}
             >
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-sm shadow-2xl">
+              <div
+                className="relative aspect-[2/3] w-full overflow-hidden rounded-sm shadow-2xl"
+                onContextMenu={(e) => e.preventDefault()}
+              >
                 <Image
                   src={book.image}
                   alt={book.title}
                   fill
-                  className="object-cover"
+                  className="object-cover pointer-events-none select-none"
                   sizes="(max-width: 768px) 55vw, 220px"
                   priority={Math.abs(index - activeIndex) <= 2}
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                />
+                {/* Overlay to prevent interaction */}
+                <div
+                  className="absolute inset-0 z-10"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
                 />
               </div>
             </motion.div>
           );
         })}
-      </div>
-
-      {/* Title display - fixed below books */}
-      <div className="absolute bottom-24 left-0 right-0 text-center px-4">
-        <motion.div
-          key={activeBook.id}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="font-serif text-xl text-cream/90">{activeBook.title}</h3>
-          {activeBook.subtitle && (
-            <p className="font-light text-sm text-cream/50 mt-1">
-              {activeBook.subtitle}
-            </p>
-          )}
-        </motion.div>
       </div>
 
       {/* Scroll hint */}

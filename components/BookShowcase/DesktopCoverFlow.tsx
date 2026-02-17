@@ -7,6 +7,7 @@ import { books } from "./bookData";
 
 export default function DesktopCoverFlow() {
   const [activeIndex, setActiveIndex] = useState(4);
+  const activeIndexRef = useRef(activeIndex);
   const containerRef = useRef<HTMLDivElement>(null);
   const isScrolling = useRef(false);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
@@ -14,12 +15,23 @@ export default function DesktopCoverFlow() {
   const boundaryScrollCount = useRef(0);
   const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
 
+  // Keep ref in sync with state
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
   const goToPrevious = useCallback(() => {
-    setActiveIndex((prev) => Math.max(0, prev - 1));
+    setActiveIndex((prev) => {
+      const newIndex = Math.max(0, prev - 1);
+      return newIndex;
+    });
   }, []);
 
   const goToNext = useCallback(() => {
-    setActiveIndex((prev) => Math.min(books.length - 1, prev + 1));
+    setActiveIndex((prev) => {
+      const newIndex = Math.min(books.length - 1, prev + 1);
+      return newIndex;
+    });
   }, []);
 
   // Keyboard navigation
@@ -44,10 +56,11 @@ export default function DesktopCoverFlow() {
     if (!container) return;
 
     const handleWheel = (e: WheelEvent) => {
+      const currentIndex = activeIndexRef.current;
       const delta = e.deltaY + e.deltaX;
       const direction = delta > 0 ? "down" : "up";
-      const isAtStart = activeIndex === 0;
-      const isAtEnd = activeIndex === books.length - 1;
+      const isAtStart = currentIndex === 0;
+      const isAtEnd = currentIndex === books.length - 1;
 
       // Check if at boundary and trying to scroll beyond
       const tryingToScrollBeyond =
@@ -62,10 +75,9 @@ export default function DesktopCoverFlow() {
           lastBoundaryDirection.current = direction;
         }
 
-        // After 3 attempts, let the page scroll naturally
-        if (boundaryScrollCount.current >= 3) {
-          // Don't prevent default - allow page scroll
-          return;
+        // After 2 attempts, let the page scroll naturally
+        if (boundaryScrollCount.current >= 2) {
+          return; // Don't prevent default - allow page scroll
         }
       } else {
         // Reset boundary tracking when not at boundary
@@ -84,7 +96,7 @@ export default function DesktopCoverFlow() {
       }
 
       // Threshold to trigger navigation
-      const threshold = 80;
+      const threshold = 50;
 
       if (!isScrolling.current && Math.abs(accumulatedDelta.current) > threshold) {
         isScrolling.current = true;
@@ -101,13 +113,13 @@ export default function DesktopCoverFlow() {
         // Debounce to prevent rapid firing
         scrollTimeout.current = setTimeout(() => {
           isScrolling.current = false;
-        }, 300);
+        }, 250);
       }
 
       // Reset accumulated delta after inactivity
       scrollTimeout.current = setTimeout(() => {
         accumulatedDelta.current = 0;
-      }, 150);
+      }, 100);
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
@@ -252,9 +264,11 @@ export default function DesktopCoverFlow() {
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <h3 className="font-serif text-xl text-cream/90">{activeBook.title}</h3>
-            <p className="font-light text-sm text-cream/50 mt-1">
-              {activeBook.subtitle}
-            </p>
+            {activeBook.subtitle && (
+              <p className="font-light text-sm text-cream/50 mt-1">
+                {activeBook.subtitle}
+              </p>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

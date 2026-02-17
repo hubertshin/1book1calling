@@ -8,10 +8,16 @@ import { books } from "./bookData";
 export default function MobileArcScroll() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(activeIndex);
   const [touchStart, setTouchStart] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const boundarySwipeCount = useRef(0);
   const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
+
+  // Keep ref in sync with state
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const goToNext = useCallback(() => {
     setActiveIndex((prev) => Math.min(books.length - 1, prev + 1));
@@ -61,11 +67,15 @@ export default function MobileArcScroll() {
   };
 
   // Wheel handler for scroll
-  const handleWheel = useCallback(
-    (e: WheelEvent) => {
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      const currentIndex = activeIndexRef.current;
       const direction = e.deltaY > 0 ? "down" : "up";
-      const isAtStart = activeIndex === 0;
-      const isAtEnd = activeIndex === books.length - 1;
+      const isAtStart = currentIndex === 0;
+      const isAtEnd = currentIndex === books.length - 1;
 
       const tryingToScrollBeyond =
         (isAtStart && direction === "up") || (isAtEnd && direction === "down");
@@ -78,7 +88,7 @@ export default function MobileArcScroll() {
           lastBoundaryDirection.current = direction;
         }
 
-        if (boundarySwipeCount.current >= 3) {
+        if (boundarySwipeCount.current >= 2) {
           return; // Allow page scroll
         }
       } else {
@@ -92,17 +102,11 @@ export default function MobileArcScroll() {
       } else if (e.deltaY < -20) {
         goToPrevious();
       }
-    },
-    [goToNext, goToPrevious, activeIndex]
-  );
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
     return () => container.removeEventListener("wheel", handleWheel);
-  }, [handleWheel]);
+  }, [goToNext, goToPrevious]);
 
   const getBookStyle = (index: number) => {
     const offset = index - activeIndex;
@@ -208,9 +212,11 @@ export default function MobileArcScroll() {
           transition={{ duration: 0.3 }}
         >
           <h3 className="font-serif text-xl text-cream/90">{activeBook.title}</h3>
-          <p className="font-light text-sm text-cream/50 mt-1">
-            {activeBook.subtitle}
-          </p>
+          {activeBook.subtitle && (
+            <p className="font-light text-sm text-cream/50 mt-1">
+              {activeBook.subtitle}
+            </p>
+          )}
         </motion.div>
       </div>
 

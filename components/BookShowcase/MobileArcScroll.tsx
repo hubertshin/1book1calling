@@ -10,14 +10,16 @@ export default function MobileArcScroll() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(activeIndex);
   const touchStartY = useRef(0);
-  const touchStartX = useRef(0);
   const isSwiping = useRef(false);
   const boundarySwipeCount = useRef(0);
   const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
+  const [allowPageScroll, setAllowPageScroll] = useState(false);
 
   // Keep ref in sync with state
   useEffect(() => {
     activeIndexRef.current = activeIndex;
+    // Reset page scroll permission when index changes
+    setAllowPageScroll(false);
   }, [activeIndex]);
 
   const goToNext = useCallback(() => {
@@ -35,7 +37,6 @@ export default function MobileArcScroll() {
 
     const handleTouchStart = (e: TouchEvent) => {
       touchStartY.current = e.touches[0].clientY;
-      touchStartX.current = e.touches[0].clientX;
       isSwiping.current = true;
     };
 
@@ -52,9 +53,9 @@ export default function MobileArcScroll() {
       const tryingToSwipeBeyond =
         (isAtStart && direction === "up") || (isAtEnd && direction === "down");
 
-      // Only allow page scroll if at boundary and swiped multiple times
+      // Allow page scroll if at boundary and swiped multiple times
       if (tryingToSwipeBeyond && boundarySwipeCount.current >= 2) {
-        return; // Allow default scroll
+        return; // Don't prevent - allow page scroll
       }
 
       // Prevent page scroll while navigating books
@@ -71,7 +72,7 @@ export default function MobileArcScroll() {
       const isAtStart = currentIndex === 0;
       const isAtEnd = currentIndex === books.length - 1;
 
-      if (Math.abs(diffY) > 40) {
+      if (Math.abs(diffY) > 30) {
         const tryingToSwipeBeyond =
           (isAtStart && direction === "up") || (isAtEnd && direction === "down");
 
@@ -82,9 +83,15 @@ export default function MobileArcScroll() {
             boundarySwipeCount.current = 1;
             lastBoundaryDirection.current = direction;
           }
+
+          // Enable page scroll after 2 boundary swipes
+          if (boundarySwipeCount.current >= 2) {
+            setAllowPageScroll(true);
+          }
         } else {
           boundarySwipeCount.current = 0;
           lastBoundaryDirection.current = null;
+          setAllowPageScroll(false);
           if (diffY > 0) {
             goToNext();
           } else {
@@ -130,11 +137,13 @@ export default function MobileArcScroll() {
         }
 
         if (boundarySwipeCount.current >= 2) {
+          setAllowPageScroll(true);
           return; // Allow page scroll
         }
       } else {
         boundarySwipeCount.current = 0;
         lastBoundaryDirection.current = null;
+        setAllowPageScroll(false);
       }
 
       e.preventDefault();
@@ -192,7 +201,7 @@ export default function MobileArcScroll() {
     <div
       ref={containerRef}
       className="relative h-[100svh] min-h-[500px] overflow-hidden flex flex-col items-center justify-center"
-      style={{ touchAction: "none" }}
+      style={{ touchAction: allowPageScroll ? "auto" : "none" }}
     >
       {/* Section title */}
       <div className="absolute top-8 left-0 right-0 text-center px-4">

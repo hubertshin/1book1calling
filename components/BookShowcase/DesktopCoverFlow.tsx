@@ -178,10 +178,10 @@ export default function DesktopCoverFlow() {
   return (
     <div
       ref={containerRef}
-      className="relative h-[600px] flex flex-col items-center justify-center overflow-hidden"
+      className="relative h-[650px] overflow-hidden"
     >
       {/* Section title */}
-      <div className="text-center mb-8">
+      <div className="text-center pt-8 pb-4">
         <p className="font-display italic text-lg text-gold/70 mb-2">
           Our Works
         </p>
@@ -192,7 +192,7 @@ export default function DesktopCoverFlow() {
 
       {/* Books container */}
       <div
-        className="relative flex items-center justify-center w-full"
+        className="relative flex items-center justify-center w-full h-[420px]"
         style={{ perspective: "1200px" }}
       >
         {books.map((book, index) => {

@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors - Politically Neutral */
+  --color-charcoal: #1C1C1E;
+  --color-charcoal-deep: #2C2C2E;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C96A;
+  --color-cream: #F8F5EF;
+  --color-warm-gray: #8A8A8E;
+  --color-text-dark: #1A1A1A;
+  --color-text-light: #F0EDE8;
+  --color-text-muted: #6B7280;
+
+  /* Background */
+  --background: var(--color-cream);
+  --foreground: var(--color-text-dark);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Custom Colors for Tailwind */
+  --color-charcoal: #1C1C1E;
+  --color-charcoal-deep: #2C2C2E;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C96A;
+  --color-cream: #F8F5EF;
+  --color-warm-gray: #8A8A8E;
+  --color-text-dark: #1A1A1A;
+  --color-text-light: #F0EDE8;
+  --color-text-muted: #6B7280;
+
+  /* Font families */
+  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Font utility classes */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-charcoal);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-charcoal-deep);
 }

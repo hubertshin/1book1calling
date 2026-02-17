@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Badge from "@/components/ui/Badge";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -28,7 +27,7 @@ const itemVariants = {
 };
 
 const stats = [
-  { label: "자서전 제작", value: "전담 작가 1:1" },
+  { label: "자서전 제작", value: "1:1 맞춤 집필" },
   { label: "콘텐츠 구독", value: "월 구독 서비스" },
   { label: "100%", value: "진정성 기반 콘텐츠" },
 ];
@@ -43,17 +42,6 @@ export default function HeroSection() {
           initial="hidden"
           animate="visible"
         >
-          {/* Badge */}
-          <motion.div variants={itemVariants}>
-            <Badge className="mb-8">
-              <span className="relative flex h-2 w-2 mr-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
-              </span>
-              정치인 전용 · 자서전 + 콘텐츠
-            </Badge>
-          </motion.div>
-
           {/* English subtitle */}
           <motion.p
             variants={itemVariants}

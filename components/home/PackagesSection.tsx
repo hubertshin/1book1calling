@@ -1,21 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const packages = [
   {
-    name: "스타터",
+    name: "스타터 패키지",
     target: "초보 정치인 · 시구의원 희망자",
     price: "500만원~",
     duration: "3주",
     pages: "120p",
-    prints: "50부",
+    prints: "100부",
     features: [
-      "전담 작가 1인",
+      "1:1 맞춤 집필",
       "인터뷰 3시간 x 2회",
       "무선 제본",
       "교정 1회",
@@ -25,12 +25,12 @@ const packages = [
     popular: false,
   },
   {
-    name: "프로",
+    name: "프로 패키지",
     target: "기초단체장 · 재선 준비 의원",
     price: "800만원~",
     duration: "4주",
     pages: "200p",
-    prints: "100부",
+    prints: "500부",
     features: [
       "작가 + 시니어 편집",
       "인터뷰 3시간 x 3회",
@@ -44,14 +44,14 @@ const packages = [
     popular: true,
   },
   {
-    name: "프리미엄",
+    name: "프리미엄 패키지",
     target: "광역단체장 · 광역의원",
     price: "1,500만원~",
-    duration: "5주",
+    duration: "6주",
     pages: "300p",
-    prints: "200부",
+    prints: "1000부",
     features: [
-      "전담팀 3인",
+      "전담 제작팀",
       "인터뷰 무제한",
       "하드커버 고급 양장",
       "교정 무제한",
@@ -67,6 +67,11 @@ const packages = [
 export default function PackagesSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  const toggleExpand = (index: number) => {
+    setExpandedIndex(expandedIndex === index ? null : index);
+  };
 
   return (
     <section id="packages" className="bg-cream py-24" ref={ref}>
@@ -175,35 +180,70 @@ export default function PackagesSection() {
                   </div>
                 </div>
 
-                {/* Features */}
-                <ul className="space-y-3 mb-8">
-                  {pkg.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <svg
-                        className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
-                          pkg.popular ? "text-gold" : "text-gold"
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      <span
-                        className={`text-sm ${
-                          pkg.popular ? "text-cream/80" : "text-text-dark"
-                        }`}
-                      >
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Collapsible Details Toggle */}
+                <button
+                  onClick={() => toggleExpand(index)}
+                  className={`w-full flex items-center justify-between py-3 mb-4 transition-colors ${
+                    pkg.popular
+                      ? "text-cream/80 hover:text-cream"
+                      : "text-text-muted hover:text-charcoal"
+                  }`}
+                >
+                  <span className="text-sm font-medium">상세 포함 내역</span>
+                  <motion.svg
+                    animate={{ rotate: expandedIndex === index ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </motion.svg>
+                </button>
+
+                {/* Collapsible Features */}
+                <AnimatePresence>
+                  {expandedIndex === index && (
+                    <motion.ul
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="space-y-3 mb-8 overflow-hidden"
+                    >
+                      {pkg.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-3">
+                          <svg
+                            className="w-5 h-5 flex-shrink-0 mt-0.5 text-gold"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M5 13l4 4L19 7"
+                            />
+                          </svg>
+                          <span
+                            className={`text-sm ${
+                              pkg.popular ? "text-cream/80" : "text-text-dark"
+                            }`}
+                          >
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
 
                 {/* CTA */}
                 <Link

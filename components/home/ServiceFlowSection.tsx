@@ -24,7 +24,7 @@ const flowSteps = [
     ),
     title: "자서전 제작",
     description:
-      "인터뷰를 통해 한 사람의 인생을 총체적으로 이해합니다. 가치관, 소명, 말투, 지역구에 대한 애정까지.",
+      "인터뷰를 통해 한 사람의 인생을 총체적으로 기록합니다. 말투, 가치관, 정치 소명까지 한 권의 책으로 압축합니다.",
   },
   {
     icon: (
@@ -76,7 +76,7 @@ export default function ServiceFlowSection() {
     <section className="bg-cream py-24" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="한 번의 깊은 기록이 지속적인 소통이 됩니다"
+          title="한번 깊이 기록하면 매일 콘텐츠가 됩니다"
           englishText="From One Book to Every Story"
         />
 
@@ -134,9 +134,9 @@ export default function ServiceFlowSection() {
           <div className="inline-flex items-center gap-4">
             <div className="w-12 h-px bg-gold" />
             <p className="font-serif text-charcoal italic text-lg">
-              &ldquo;일반 SNS 대행사는 트렌드로 콘텐츠를 만듭니다.
+              &ldquo;대행사에 브리핑하느라 당신의 시간을 낭비하지 않아도 됩니다.
               <br className="hidden sm:block" />
-              저희는 당신의 인생 서사로 만듭니다.&rdquo;
+              당신의 인생이 곧 아카이브입니다.&rdquo;
             </p>
             <div className="w-12 h-px bg-gold" />
           </div>

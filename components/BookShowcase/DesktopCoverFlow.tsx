@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { books } from "./bookData";
 
 export default function DesktopCoverFlow() {
-  const [activeIndex, setActiveIndex] = useState(4); // Start at center (index 4 = book 5)
+  const [activeIndex, setActiveIndex] = useState(4);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isScrolling = useRef(false);
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+  const accumulatedDelta = useRef(0);
 
   const goToPrevious = useCallback(() => {
     setActiveIndex((prev) => Math.max(0, prev - 1));
@@ -19,29 +23,73 @@ export default function DesktopCoverFlow() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") goToPrevious();
-      if (e.key === "ArrowRight") goToNext();
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToPrevious();
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToNext();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goToPrevious, goToNext]);
 
-  // Mouse wheel horizontal scroll
-  const handleWheel = useCallback(
-    (e: React.WheelEvent) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        if (e.deltaX > 0) goToNext();
-        else goToPrevious();
+  // Smooth wheel scrolling with accumulation
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+
+      // Accumulate delta for smoother control
+      accumulatedDelta.current += e.deltaY + e.deltaX;
+
+      // Clear existing timeout
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
       }
-    },
-    [goToNext, goToPrevious]
-  );
+
+      // Threshold to trigger navigation
+      const threshold = 80;
+
+      if (!isScrolling.current && Math.abs(accumulatedDelta.current) > threshold) {
+        isScrolling.current = true;
+
+        if (accumulatedDelta.current > 0) {
+          goToNext();
+        } else {
+          goToPrevious();
+        }
+
+        // Reset accumulated delta
+        accumulatedDelta.current = 0;
+
+        // Debounce to prevent rapid firing
+        scrollTimeout.current = setTimeout(() => {
+          isScrolling.current = false;
+        }, 300);
+      }
+
+      // Reset accumulated delta after inactivity
+      scrollTimeout.current = setTimeout(() => {
+        accumulatedDelta.current = 0;
+      }, 150);
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    };
+  }, [goToNext, goToPrevious]);
 
   const getBookStyle = (index: number) => {
     const offset = index - activeIndex;
     const absOffset = Math.abs(offset);
 
-    // Scale and height based on distance from center
     let scale = 1;
     let rotateY = 0;
     let translateX = 0;
@@ -56,21 +104,21 @@ export default function DesktopCoverFlow() {
     } else if (absOffset === 1) {
       scale = 0.78;
       rotateY = offset > 0 ? -15 : 15;
-      translateX = offset * 120;
+      translateX = offset * 180;
       zIndex = 9;
-      opacity = 0.85;
+      opacity = 0.9;
     } else if (absOffset === 2) {
       scale = 0.61;
       rotateY = offset > 0 ? -25 : 25;
-      translateX = offset * 100;
+      translateX = offset * 150;
       zIndex = 8;
-      opacity = 0.65;
+      opacity = 0.7;
     } else {
-      scale = 0.44;
+      scale = 0.5;
       rotateY = offset > 0 ? -35 : 35;
-      translateX = offset * 85;
+      translateX = offset * 120;
       zIndex = 7 - absOffset;
-      opacity = 0.45;
+      opacity = Math.max(0.3, 0.5 - absOffset * 0.1);
     }
 
     return {
@@ -86,8 +134,8 @@ export default function DesktopCoverFlow() {
 
   return (
     <div
-      className="relative h-[550px] flex flex-col items-center justify-center overflow-hidden"
-      onWheel={handleWheel}
+      ref={containerRef}
+      className="relative h-[600px] flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Section label */}
       <p className="font-display italic text-lg text-gold/70 mb-8">
@@ -96,8 +144,8 @@ export default function DesktopCoverFlow() {
 
       {/* Books container */}
       <div
-        className="relative flex items-center justify-center"
-        style={{ perspective: "1200px", width: "100%" }}
+        className="relative flex items-center justify-center w-full"
+        style={{ perspective: "1200px" }}
       >
         {books.map((book, index) => {
           const style = getBookStyle(index);
@@ -116,17 +164,23 @@ export default function DesktopCoverFlow() {
                 opacity: style.opacity,
               }}
               transition={{
-                duration: 0.5,
-                ease: "easeOut",
+                type: "spring",
+                stiffness: 300,
+                damping: 30,
+                mass: 1,
               }}
               onClick={() => setActiveIndex(index)}
+              whileHover={index !== activeIndex ? { scale: style.scale * 1.05 } : {}}
               aria-current={index === activeIndex ? "true" : undefined}
             >
               <div
-                className="relative overflow-hidden rounded-sm shadow-2xl"
+                className="relative overflow-hidden rounded-sm"
                 style={{
                   height: "360px",
                   width: "240px",
+                  boxShadow: index === activeIndex
+                    ? "0 25px 50px -12px rgba(0, 0, 0, 0.5)"
+                    : "0 10px 30px -10px rgba(0, 0, 0, 0.3)",
                 }}
               >
                 <Image
@@ -140,12 +194,12 @@ export default function DesktopCoverFlow() {
               </div>
               {/* Reflection effect */}
               <div
-                className="absolute top-full left-0 right-0 h-20 opacity-30"
+                className="absolute top-full left-0 right-0 h-20 opacity-20 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(to bottom, rgba(200,200,200,0.3), transparent)",
-                  transform: "scaleY(-0.4) translateY(-50%)",
-                  filter: "blur(2px)",
+                    "linear-gradient(to bottom, rgba(200,200,200,0.4), transparent)",
+                  transform: "scaleY(-0.3) translateY(-30%)",
+                  filter: "blur(3px)",
                 }}
               />
             </motion.div>
@@ -154,17 +208,17 @@ export default function DesktopCoverFlow() {
       </div>
 
       {/* Shelf line */}
-      <div className="absolute bottom-32 left-1/2 -translate-x-1/2 w-[80%] max-w-3xl h-px bg-gradient-to-r from-transparent via-cream/20 to-transparent" />
+      <div className="absolute bottom-36 left-1/2 -translate-x-1/2 w-[80%] max-w-3xl h-px bg-gradient-to-r from-transparent via-cream/20 to-transparent" />
 
       {/* Title display */}
-      <div className="absolute bottom-12 left-0 right-0 text-center h-16">
+      <div className="absolute bottom-16 left-0 right-0 text-center h-16">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeBook.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <h3 className="font-serif text-xl text-cream/90">{activeBook.title}</h3>
             <p className="font-light text-sm text-cream/50 mt-1">
@@ -178,10 +232,10 @@ export default function DesktopCoverFlow() {
       <button
         onClick={goToPrevious}
         disabled={activeIndex === 0}
-        className={`absolute left-8 top-1/2 -translate-y-1/2 p-3 rounded-full transition-all ${
+        className={`absolute left-8 top-1/2 -translate-y-1/2 p-3 rounded-full transition-all duration-300 ${
           activeIndex === 0
             ? "text-cream/20 cursor-not-allowed"
-            : "text-gold hover:text-gold-light hover:bg-cream/5"
+            : "text-gold hover:text-gold-light hover:bg-cream/5 hover:scale-110"
         }`}
         aria-label="Previous book"
       >
@@ -193,10 +247,10 @@ export default function DesktopCoverFlow() {
       <button
         onClick={goToNext}
         disabled={activeIndex === books.length - 1}
-        className={`absolute right-8 top-1/2 -translate-y-1/2 p-3 rounded-full transition-all ${
+        className={`absolute right-8 top-1/2 -translate-y-1/2 p-3 rounded-full transition-all duration-300 ${
           activeIndex === books.length - 1
             ? "text-cream/20 cursor-not-allowed"
-            : "text-gold hover:text-gold-light hover:bg-cream/5"
+            : "text-gold hover:text-gold-light hover:bg-cream/5 hover:scale-110"
         }`}
         aria-label="Next book"
       >
@@ -211,12 +265,22 @@ export default function DesktopCoverFlow() {
           <button
             key={index}
             onClick={() => setActiveIndex(index)}
-            className={`w-2 h-2 rounded-full transition-all ${
-              index === activeIndex ? "bg-gold w-4" : "bg-cream/30 hover:bg-cream/50"
+            className={`h-2 rounded-full transition-all duration-300 ${
+              index === activeIndex
+                ? "bg-gold w-6"
+                : "bg-cream/30 hover:bg-cream/50 w-2"
             }`}
             aria-label={`Go to book ${index + 1}`}
           />
         ))}
+      </div>
+
+      {/* Scroll hint */}
+      <div className="absolute bottom-4 right-8 text-cream/30 text-xs flex items-center gap-2">
+        <span>스크롤하여 탐색</span>
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+        </svg>
       </div>
     </div>
   );

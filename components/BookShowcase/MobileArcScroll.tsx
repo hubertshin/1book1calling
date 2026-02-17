@@ -10,6 +10,8 @@ export default function MobileArcScroll() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const boundarySwipeCount = useRef(0);
+  const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
 
   const goToNext = useCallback(() => {
     setActiveIndex((prev) => Math.min(books.length - 1, prev + 1));
@@ -29,12 +31,30 @@ export default function MobileArcScroll() {
     if (!isDragging) return;
     const touchEnd = e.changedTouches[0].clientY;
     const diff = touchStart - touchEnd;
+    const direction = diff > 0 ? "down" : "up";
+    const isAtStart = activeIndex === 0;
+    const isAtEnd = activeIndex === books.length - 1;
 
     if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        goToNext(); // Swipe up = next
+      const tryingToSwipeBeyond =
+        (isAtStart && direction === "up") || (isAtEnd && direction === "down");
+
+      if (tryingToSwipeBeyond) {
+        if (lastBoundaryDirection.current === direction) {
+          boundarySwipeCount.current += 1;
+        } else {
+          boundarySwipeCount.current = 1;
+          lastBoundaryDirection.current = direction;
+        }
+        // Don't navigate, let natural scroll happen after threshold
       } else {
-        goToPrevious(); // Swipe down = previous
+        boundarySwipeCount.current = 0;
+        lastBoundaryDirection.current = null;
+        if (diff > 0) {
+          goToNext();
+        } else {
+          goToPrevious();
+        }
       }
     }
     setIsDragging(false);
@@ -43,6 +63,29 @@ export default function MobileArcScroll() {
   // Wheel handler for scroll
   const handleWheel = useCallback(
     (e: WheelEvent) => {
+      const direction = e.deltaY > 0 ? "down" : "up";
+      const isAtStart = activeIndex === 0;
+      const isAtEnd = activeIndex === books.length - 1;
+
+      const tryingToScrollBeyond =
+        (isAtStart && direction === "up") || (isAtEnd && direction === "down");
+
+      if (tryingToScrollBeyond) {
+        if (lastBoundaryDirection.current === direction) {
+          boundarySwipeCount.current += 1;
+        } else {
+          boundarySwipeCount.current = 1;
+          lastBoundaryDirection.current = direction;
+        }
+
+        if (boundarySwipeCount.current >= 3) {
+          return; // Allow page scroll
+        }
+      } else {
+        boundarySwipeCount.current = 0;
+        lastBoundaryDirection.current = null;
+      }
+
       e.preventDefault();
       if (e.deltaY > 20) {
         goToNext();
@@ -50,7 +93,7 @@ export default function MobileArcScroll() {
         goToPrevious();
       }
     },
-    [goToNext, goToPrevious]
+    [goToNext, goToPrevious, activeIndex]
   );
 
   useEffect(() => {

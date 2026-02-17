@@ -11,6 +11,8 @@ export default function DesktopCoverFlow() {
   const isScrolling = useRef(false);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
   const accumulatedDelta = useRef(0);
+  const boundaryScrollCount = useRef(0);
+  const lastBoundaryDirection = useRef<"up" | "down" | null>(null);
 
   const goToPrevious = useCallback(() => {
     setActiveIndex((prev) => Math.max(0, prev - 1));
@@ -42,10 +44,39 @@ export default function DesktopCoverFlow() {
     if (!container) return;
 
     const handleWheel = (e: WheelEvent) => {
+      const delta = e.deltaY + e.deltaX;
+      const direction = delta > 0 ? "down" : "up";
+      const isAtStart = activeIndex === 0;
+      const isAtEnd = activeIndex === books.length - 1;
+
+      // Check if at boundary and trying to scroll beyond
+      const tryingToScrollBeyond =
+        (isAtStart && direction === "up") || (isAtEnd && direction === "down");
+
+      if (tryingToScrollBeyond) {
+        // Track boundary scroll attempts
+        if (lastBoundaryDirection.current === direction) {
+          boundaryScrollCount.current += 1;
+        } else {
+          boundaryScrollCount.current = 1;
+          lastBoundaryDirection.current = direction;
+        }
+
+        // After 3 attempts, let the page scroll naturally
+        if (boundaryScrollCount.current >= 3) {
+          // Don't prevent default - allow page scroll
+          return;
+        }
+      } else {
+        // Reset boundary tracking when not at boundary
+        boundaryScrollCount.current = 0;
+        lastBoundaryDirection.current = null;
+      }
+
       e.preventDefault();
 
       // Accumulate delta for smoother control
-      accumulatedDelta.current += e.deltaY + e.deltaX;
+      accumulatedDelta.current += delta;
 
       // Clear existing timeout
       if (scrollTimeout.current) {

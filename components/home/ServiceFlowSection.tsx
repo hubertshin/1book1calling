@@ -35,7 +35,7 @@ export default function ServiceFlowSection() {
     <section className="bg-cream py-24" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="한번 기록하면 매일 콘텐츠가 됩니다"
+          title="한번의 기록이 수십개의 콘텐츠가 됩니다"
           englishText="From One Book to Every Story"
         />
 

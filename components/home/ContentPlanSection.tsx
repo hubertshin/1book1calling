@@ -69,7 +69,7 @@ export default function ContentPlanSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-center text-cream/80 max-w-2xl mx-auto mb-4"
         >
-          자서전에서 탄생한 서사로, 매일 유권자와 대화하세요.
+          자서전에서 탄생한 서사로, 나의 색깔을 담아 유권자와 소통하세요.
           <br />
           인생을 깊이 이해한 뒤 만드는 콘텐츠는 어떤 대행사도 흉내낼 수 없습니다.
         </motion.p>

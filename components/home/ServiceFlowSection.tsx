@@ -39,6 +39,24 @@ export default function ServiceFlowSection() {
           englishText="From One Book to Every Story"
         />
 
+        {/* Quote */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-8 text-center"
+        >
+          <div className="inline-flex items-center gap-4">
+            <div className="w-12 h-px bg-gold" />
+            <p className="font-serif text-charcoal italic text-lg">
+              &ldquo;내 색깔이 없는 메세지로 유권자들에게 당신의 진심을 전달할 수 있습니까?
+              <br className="hidden sm:block" />
+              당신의 인생이 담긴 메세지로 소통하세요.&rdquo;
+            </p>
+            <div className="w-12 h-px bg-gold" />
+          </div>
+        </motion.div>
+
         {/* Flow Steps */}
         <div className="mt-16 grid md:grid-cols-3 gap-8 relative">
           {flowSteps.map((step, index) => (
@@ -73,24 +91,6 @@ export default function ServiceFlowSection() {
             </motion.div>
           ))}
         </div>
-
-        {/* Bottom quote */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16 text-center"
-        >
-          <div className="inline-flex items-center gap-4">
-            <div className="w-12 h-px bg-gold" />
-            <p className="font-serif text-charcoal italic text-lg">
-              &ldquo;내 색깔이 없는 메세지로 유권자들에게 당신의 진심을 전달할 수 있습니까?
-              <br className="hidden sm:block" />
-              당신의 인생이 담긴 메세지로 소통하세요.&rdquo;
-            </p>
-            <div className="w-12 h-px bg-gold" />
-          </div>
-        </motion.div>
       </div>
     </section>
   );

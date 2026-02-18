@@ -69,13 +69,19 @@ export default function ServiceFlowSection() {
             >
               <div className="bg-white rounded-2xl shadow-sm border border-charcoal/5 h-full overflow-hidden flex flex-col">
                 {/* Card Image */}
-                <div className="relative w-full aspect-video">
+                <div
+                  className="relative w-full aspect-video"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                >
                   <Image
                     src={step.image}
                     alt={step.title}
                     fill
-                    className="object-cover"
+                    className="object-cover pointer-events-none select-none"
                     sizes="(max-width: 768px) 100vw, 33vw"
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
                   />
                 </div>
                 {/* Card Content */}

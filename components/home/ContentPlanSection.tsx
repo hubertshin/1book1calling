@@ -98,9 +98,9 @@ export default function ContentPlanSection() {
             >
               {/* Recommended Badge */}
               {plan.recommended && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-charcoal text-cream text-xs font-semibold px-4 py-1 rounded-full">
-                    Recommended
+                <div className="absolute top-4 right-4">
+                  <span className="bg-charcoal text-cream text-xs font-semibold px-3 py-1 rounded-full">
+                    인기 추천
                   </span>
                 </div>
               )}

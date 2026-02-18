@@ -45,7 +45,9 @@ export default function ContactPage() {
                 가장 빠른 상담을 원하시면 카카오톡 채널로 문의해주세요.
               </p>
               <a
-                href="#"
+                href="http://pf.kakao.com/_xabkWn"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center text-gold hover:text-gold-light font-medium text-sm"
               >
                 채널 추가하기

@@ -77,6 +77,10 @@ export default function HeroSection() {
           >
             <Link
               href="/#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
               className="inline-flex items-center justify-center px-8 py-3 bg-gold hover:bg-gold-light text-charcoal font-semibold rounded-full transition-colors"
             >
               무료 상담 신청

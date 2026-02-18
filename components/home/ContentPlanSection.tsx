@@ -140,6 +140,10 @@ export default function ContentPlanSection() {
 
               <Link
                 href="/#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                }}
                 className={`block text-center py-3 rounded-full font-semibold transition-colors ${plan.recommended
                   ? "bg-charcoal hover:bg-charcoal-deep text-cream"
                   : "bg-gold hover:bg-gold-light text-charcoal"

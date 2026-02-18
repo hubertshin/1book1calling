@@ -60,6 +60,10 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <Link
               href="/#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
               className="inline-flex items-center px-6 py-2.5 bg-gold hover:bg-gold-light text-charcoal font-semibold text-sm rounded-full transition-colors"
             >
               무료 상담
@@ -121,7 +125,11 @@ export default function Navbar() {
               <Link
                 href="/#contact"
                 className="block w-full text-center px-6 py-3 bg-gold hover:bg-gold-light text-charcoal font-semibold text-sm rounded-full transition-colors mt-4"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                }}
               >
                 무료 상담
               </Link>

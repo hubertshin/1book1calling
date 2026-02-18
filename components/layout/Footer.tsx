@@ -70,7 +70,9 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="#"
+                  href="http://pf.kakao.com/_xabkWn"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream text-sm transition-colors flex items-center gap-2"
                 >
                   <svg

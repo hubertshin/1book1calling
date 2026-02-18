@@ -21,8 +21,8 @@ export default function ContentPlanPage() {
             콘텐츠 구독 플랜
           </h1>
           <p className="mt-4 text-cream/70 max-w-2xl mx-auto">
-            당신의 서사로, 매일 유권자와 대화하세요.
-            자서전에서 출발한 콘텐츠는 어떤 대행사도 흉내낼 수 없습니다.
+            자서전에서 탄생한 서사로, 나의 색깔을 담아 유권자와 소통하세요. <br />
+            당신의 인생을 깊이 이해한 뒤 만드는 콘텐츠는 어떤 대행사도 흉내낼 수 없습니다.
           </p>
         </div>
       </div>
